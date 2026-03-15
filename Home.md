@@ -1,225 +1,199 @@
 # airepo
 
 > [!IMPORTANT]
-> **airepo** is a terminal-native **AI repository control center** that adds a structured intelligence layer to any codebase.
+> **airepo** is a terminal-native **AI repository control center** that adds a structured intelligence layer to a repository without modifying its source code.
 
-![CLI](https://img.shields.io/badge/interface-terminal-black)
+![interface](https://img.shields.io/badge/interface-terminal-black)
 ![runtime](https://img.shields.io/badge/runtime-python-blue)
-![status](https://img.shields.io/badge/status-active-success)
-![license](https://img.shields.io/badge/license-MIT-lightgrey)
+![focus](https://img.shields.io/badge/focus-repository%20intelligence-success)
 
 ---
 
-## Overview
+## What airepo does
 
-airepo manages **repository intelligence**, **AI prompts**, and **structured repository metadata** directly from the command line.
+airepo observes a repository, generates structured metadata about it, and makes that metadata usable for:
 
-Traditional tools manage code.  
-airepo manages **knowledge about the codebase**.
+- repository analysis
+- AI context preparation
+- repeatable development workflows
+- future multi-repository operations
 
-This enables:
-
-- AI-aware repositories
-- prompt-driven development
-- structured repository analysis
-- multi-repository orchestration
-- deterministic runtime artifacts
+Instead of treating a repository as only a folder of files, airepo treats it as a system that can be **described, indexed, and reasoned about**.
 
 ---
 
-## Core Capabilities
+## Operating Model
 
-| Capability | Description |
-|---|---|
-| Repository Intelligence | Structured metadata describing repository structure and behavior |
-| AI Context Generation | Builds context bundles usable by LLM tools |
-| Prompt Registry | Versioned prompt management |
-| Artifact Tracking | Deterministic runtime artifacts |
-| Repository Inspection | Structural analysis of repositories |
-| Multi-Repository Control | Operate across multiple repositories |
+```mermaid
+flowchart LR
+
+Repo["Repository"]
+Runtime["airepo Runtime"]
+Artifacts[".repo-intelligence/"]
+AI["AI / Automation Workflows"]
+
+Repo --> Runtime
+Runtime --> Artifacts
+Artifacts --> AI
+```
+
+The repository remains the source of truth.  
+The artifact layer becomes the intelligence layer.
 
 ---
 
-## Quick Example
+## Why it exists
 
-```bash title="Example CLI workflow"
+Modern repositories are difficult for AI systems to interpret reliably because:
+
+- raw source trees are large
+- important files are unevenly distributed
+- context windows are limited
+- ad hoc prompts lose structure quickly
+
+airepo reduces that chaos by generating **deterministic repository intelligence artifacts**.
+
+---
+
+## Fastest Path
+
+If you want results immediately, run:
+
+```bash
 airepo bootstrap
 airepo inspect
 airepo index
 airepo context
-airepo status
 ```
 
-This sequence:
+This creates and populates:
 
-1. initializes repository intelligence
-2. analyzes repository structure
-3. builds a repository index
-4. generates an AI context bundle
-5. verifies runtime state
-
----
-
-## Architecture
-
-```mermaid
-flowchart TD
-
-User --> CLI
-CLI --> Dispatcher
-Dispatcher --> Runtime
-Runtime --> Artifacts
-
-Artifacts --> RepoState
-Artifacts --> ContextBundle
-Artifacts --> IndexMetadata
-Artifacts --> FrameworkVersion
-```
-
----
-
-## Runtime Artifact System
-
-All runtime data is stored in:
-
-```
+```text
 .repo-intelligence/
 ```
 
-### Core Artifacts
+Typical output:
 
-| Artifact | Purpose |
-|---|---|
-| `repo-state.json` | Repository runtime state |
-| `framework-version.json` | Runtime version metadata |
-| `context-bundle.json` | AI context bundle |
-| `index/index-metadata.json` | Repository index metadata |
-| `ai-bootstrap-prompt.md` | Bootstrap prompt for AI tooling |
-
----
-
-## Command Surface
-
-| Command | Purpose |
-|---|---|
-| `bootstrap` | Initialize repository intelligence |
-| `sync` | Sync repository metadata |
-| `inspect` | Analyze repository |
-| `inspect-all` | Analyze multiple repositories |
-| `doctor` | Diagnose runtime issues |
-| `prompt` | Manage prompt registry |
-| `register` | Register repository |
-| `list` | List registered repositories |
-| `clean` | Remove generated artifacts |
-| `sync-all` | Sync all repositories |
-| `index` | Build repository index |
-| `context` | Generate AI context bundle |
-| `status` | Display runtime state |
-| `help` | Display CLI help |
-
----
-
-## Getting Started
-
-### Initialize Repository Intelligence
-
-```bash
-airepo bootstrap
-```
-
-Creates:
-
-```
+```text
 .repo-intelligence/
+├── repo-state.json
+├── framework-version.json
+├── context-bundle.json
+└── index/
+    └── index-metadata.json
 ```
 
 ---
 
-### Inspect Repository
+## What this wiki covers
 
-```bash
-airepo inspect
-```
+This wiki is intentionally compact.
 
-Analyzes repository structure and metadata.
-
----
-
-### Build Repository Index
-
-```bash
-airepo index
-```
-
-Creates a searchable repository index.
+| Page | Purpose |
+|---|---|
+[[quickstart]] | get airepo running in a real repository |
+[[cli-reference]] | command surface and usage contracts |
+[[architecture]] | system structure, boundaries, and flow |
+[[artifacts]] | persistent data model and generated files |
+[[ai-integration]] | how repository intelligence supports AI workflows |
+[[development]] | contributor workflow and implementation guidance |
+[[roadmap]] | project direction and planned capabilities |
 
 ---
 
-### Generate AI Context
+## Reading Paths
 
-```bash
-airepo context
-```
+### I just want to use it
+1. [[quickstart]]
+2. [[cli-reference]]
 
-Builds a structured context bundle for AI tooling.
+### I want to understand how it works
+1. [[architecture]]
+2. [[artifacts]]
+3. [[ai-integration]]
+
+### I want to build on it
+1. [[development]]
+2. [[roadmap]]
 
 ---
 
-## System Layers
+## Core Principle
+
+> [!NOTE]
+> airepo does **not** replace Git, your build system, or your package manager.
+
+Its role is narrower and more useful:
+
+> **prepare structured repository intelligence that humans, automation, and AI systems can actually use.**
+
+---
+
+## System Snapshot
 
 ```mermaid
-graph TD
+sequenceDiagram
 
-CLI["CLI Interface"]
-Dispatcher["Command Dispatcher"]
-Runtime["Runtime Core"]
-Artifacts["Artifact Layer"]
+participant U as User
+participant C as CLI
+participant R as Runtime
+participant P as Repository
+participant A as Artifacts
 
-CLI --> Dispatcher
-Dispatcher --> Runtime
-Runtime --> Artifacts
+U->>C: run airepo command
+C->>R: dispatch operation
+R->>P: inspect repository
+R->>A: write intelligence artifacts
+A-->>C: structured results
+C-->>U: output / status
 ```
 
 ---
 
-## Documentation
+## Current Scope
 
-| Section | Description |
-|---|---|
-| [[Overview]] | System philosophy and architecture |
-| [[Getting Started]] | Installation and first run |
-| [[CLI Reference]] | Command documentation |
-| [[Runtime Architecture]] | Internal system design |
-| [[Artifacts]] | Runtime artifact specifications |
-| [[AI Integration]] | Prompt system and AI workflows |
-| [[Development]] | Extending airepo |
-| [[Roadmap]] | Planned capabilities |
+airepo currently centers on:
+
+- repository inspection
+- index generation
+- AI context preparation
+- artifact-driven runtime state
+
+It is intentionally **not** trying to be:
+
+- a Git replacement
+- a package manager
+- a build orchestrator
+- a model host
+
+A tool with boundaries has a fighting chance of staying useful.
+
+---
+
+## Quick Start Checklist
+
+- [ ] run `airepo bootstrap`
+- [ ] run `airepo inspect`
+- [ ] run `airepo index`
+- [ ] run `airepo context`
+- [ ] verify `.repo-intelligence/` exists
 
 ---
 
 <details>
-<summary>Design Goals</summary>
+<summary><strong>Design Philosophy</strong></summary>
 
-### airepo aims to make repositories:
+airepo is designed around a simple idea:
 
-- AI-operable  
-- deterministic  
-- self-describing  
-- automation-friendly  
+**make repository understanding explicit.**
 
-Repositories should function as **intelligent systems**, not static code folders.
+Instead of forcing every workflow to rediscover structure from scratch, airepo creates reusable artifacts that describe repository state in a machine-readable form. This improves consistency, reduces wasted context, and makes higher-level automation possible without turning the runtime into a bloated mess.
 
 </details>
 
 ---
 
-## Project Vision
+## Start Here
 
-airepo transforms repositories into **structured AI-operable environments** capable of supporting:
-
-- AI-assisted development
-- prompt-driven workflows
-- repository reasoning
-- automated context generation
-
-The result is a development environment where **AI tools can understand the repository instead of guessing about it.**
+> [!TIP]
+> Begin with **[[quickstart]]** to initialize airepo in a repository and generate the first intelligence artifacts.
